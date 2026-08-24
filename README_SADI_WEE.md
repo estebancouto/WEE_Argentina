@@ -1,4 +1,4 @@
-# EEO Analysis - SADI Study
+# WEE Analysis - SADI Study
 ## Complete R Analysis Pipeline for Western Equine Encephalitis Study
 
 ### Overview
@@ -409,7 +409,7 @@ This analysis pipeline is designed for publication:
 
 ## Contact & Support
 
-For questions or modifications, refer to the inline comments within each script. All scripts follow best practices for R statistical analysis and are ready for peer review.
+For questions or modifications, refer to estebancouto@gmail.com. All scripts follow best practices for R statistical analysis and are ready for peer review.
 
 ---
 
