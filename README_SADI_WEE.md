@@ -2,21 +2,21 @@
 ## Complete R Analysis Pipeline for Western Equine Encephalitis Study
 
 ### Overview
-This is a comprehensive R analysis pipeline for the SADI study on Western Equine Encephalitis (Encefalitis Equina Occidental - EEO). The analysis has been refactored from an R Markdown document into modular, publication-ready R scripts.
+This is a comprehensive R analysis pipeline for the SADI study on Western Equine Encephalitis (Encefalitis Equina Occidental - WEE). The analysis has been refactored from an R Markdown document into modular, publication-ready R scripts.
 
 ---
 
 ## File Structure
 
 ### Main Execution Script
-- **`SADI_EEO_MAIN.R`** - Master script that orchestrates the entire analysis pipeline
+- **`SADI_WEE_MAIN.R`** - Master script that orchestrates the entire analysis pipeline
   - Executes all sub-scripts in proper order
   - Provides comprehensive summary and timing information
   - Start here for complete analysis
 
 ### Analysis Modules
 
-#### 1. **SADI_EEO_analysis.R** - Data Preparation & Cleaning
+#### 1. **SADI_WEE_analysis.R** - Data Preparation & Cleaning
 **Purpose:** Load raw data and perform all data cleaning and preparation
 **Output:** Clean datasets ready for analysis
 **Key operations:**
@@ -30,16 +30,16 @@ This is a comprehensive R analysis pipeline for the SADI study on Western Equine
 - Create outcome-specific analysis subsets (mortality, severity, sequelae)
 
 **Key datasets created:**
-- `EEO_analisis` - Main analysis dataset with all variables
-- `EEO_obito` - Prepared for outcome analysis (mortality, severity)
-- `EEO_diagnostico` - Diagnostic methods analysis
-- `EEO_LCR` - CSF analysis subset
-- `EEO_analisis_neuro` - Neurological cases only
-- `EEO_IACS_Graves` - Severe cases for ICU/IACS analysis
+- `WEE_analisis` - Main analysis dataset with all variables
+- `WEE_obito` - Prepared for outcome analysis (mortality, severity)
+- `WEE_diagnostico` - Diagnostic methods analysis
+- `WEE_LCR` - CSF analysis subset
+- `WEE_analisis_neuro` - Neurological cases only
+- `WEE_IACS_Graves` - Severe cases for ICU/IACS analysis
 
 ---
 
-#### 2. **SADI_EEO_tables.R** - Descriptive Statistics & Tables
+#### 2. **SADI_WEE_tables.R** - Descriptive Statistics & Tables
 **Purpose:** Generate comprehensive descriptive statistical tables
 **Output:** Console tables with summary statistics
 **Content:**
@@ -54,7 +54,7 @@ This is a comprehensive R analysis pipeline for the SADI study on Western Equine
 9. **Severity Markers** - Organ involvement, ICU requirements
 10. **Sequelae** - Post-discharge neurological sequelae
 11. **Mortality Comparison** - Variables by outcome (death vs survival)
-12. **EEO-Attributable Mortality** - Disease-specific deaths
+12. **WEE-Attributable Mortality** - Disease-specific deaths
 13. **Severe Cases Analysis** - Factors in grave patients
 14. **Hospital-Acquired Infections (IACS)** - ICU-related complications
 15. **Sequelae in Survivors** - Comparison by functional outcome
@@ -65,7 +65,7 @@ This is a comprehensive R analysis pipeline for the SADI study on Western Equine
 
 ---
 
-#### 3. **SADI_EEO_visualizations.R** - Plots & Figures
+#### 3. **SADI_WEE_visualizations.R** - Plots & Figures
 **Purpose:** Create publication-quality visualizations
 **Output:** ggplot2 graphics (displayed in Plots pane)
 **Visualizations:**
@@ -102,7 +102,7 @@ This is a comprehensive R analysis pipeline for the SADI study on Western Equine
 
 ---
 
-#### 4. **SADI_EEO_models.R** - Logistic Regression & Correlation
+#### 4. **SADI_WEE_models.R** - Logistic Regression & Correlation
 **Purpose:** Statistical modeling and correlation analysis
 **Output:** Model summaries, correlation matrix, correlation plot
 **Content:**
@@ -120,7 +120,7 @@ This is a comprehensive R analysis pipeline for the SADI study on Western Equine
 **3. Logistic Regression Models - Severity**
 - Same 3-model approach for severe cases (ARM ± Glasgow <9)
 
-**4. EEO-Attributable Mortality in Severe Cases**
+**4. WEE-Attributable Mortality in Severe Cases**
 - 3-model approach for disease-specific mortality in grave patients
 
 **5. Sequelae (Non-fatal Cases)**
@@ -143,13 +143,13 @@ This is a comprehensive R analysis pipeline for the SADI study on Western Equine
 ### Quick Start
 ```r
 # Option 1: Run entire pipeline
-source("SADI_EEO_MAIN.R")
+source("SADI_WEE_MAIN.R")
 
 # Option 2: Run individual components
-source("SADI_EEO_analysis.R")      # Data preparation
-source("SADI_EEO_tables.R")         # Descriptive tables
-source("SADI_EEO_visualizations.R") # Plots
-source("SADI_EEO_models.R")         # Statistical models
+source("SADI_WEE_analysis.R")      # Data preparation
+source("SADI_WEE_tables.R")         # Descriptive tables
+source("SADI_WEE_visualizations.R") # Plots
+source("SADI_WEE_models.R")         # Statistical models
 ```
 
 ### Expected Execution Time
@@ -163,7 +163,7 @@ source("SADI_EEO_models.R")         # Statistical models
 
 ## Key Variables & Datasets
 
-### Main Analysis Dataset: `EEO_analisis`
+### Main Analysis Dataset: `WEE_analisis`
 Contains all patients with complete set of variables:
 - Demographic: age, sex, occupation, rural exposure
 - Clinical: fever, headache, neuro symptoms, Glasgow score
@@ -180,7 +180,7 @@ Contains all patients with complete set of variables:
 
 **`df_model_graves`** (n = severe cases)
 - Subset of df_model filtered for grave cases
-- Used for EEO-attributable mortality modeling
+- Used for WEE-attributable mortality modeling
 
 **`df_model_secuela`** (n = survivors)
 - Subset for non-fatal cases
@@ -240,8 +240,8 @@ Contains all patients with complete set of variables:
 ### 2. **Obito_analisis**
 - Si / No (any death during hospitalization)
 
-### 3. **Obito_EEO**
-- Si / No (death attributable to EEO - physician-assigned)
+### 3. **Obito_WEE**
+- Si / No (death attributable to WEE - physician-assigned)
 
 ### 4. **Grave (Severity)**
 - Si / No (ARM requirement and/or Glasgow <9)
@@ -330,7 +330,7 @@ All tables and model summaries print to console. To save:
 ```r
 # Redirect console output to file
 sink("analysis_output.txt", split = TRUE)
-source("SADI_EEO_MAIN.R")
+source("SADI_WEE_MAIN.R")
 sink()
 ```
 
@@ -356,16 +356,16 @@ flextable(as.data.frame(Tabla_demograficas)) |>
 ## Troubleshooting
 
 ### Issue: "Object not found"
-**Solution:** Scripts must run in order. Start with `SADI_EEO_MAIN.R`
+**Solution:** Scripts must run in order. Start with `SADI_WEE_MAIN.R`
 
 ### Issue: Working directory error
-**Solution:** Verify CSV file location in line 31 of `SADI_EEO_analysis.R`
+**Solution:** Verify CSV file location in line 31 of `SADI_WEE_analysis.R`
 ```r
 # Check current directory
 getwd()
 
 # Set correct path if needed
-setwd("C:/Users/pc/Google Drive/SADI/EEO/EEO/Carpeta_EEO/")
+setwd("C:/Users/pc/Google Drive/SADI/WEE/WEE/Carpeta_WEE/")
 ```
 
 ### Issue: Package not installed
@@ -377,7 +377,7 @@ install.packages("package_name")
 ### Issue: Plots not displaying
 **Solution:** Check Plots pane is active, or explicitly call:
 ```r
-source("SADI_EEO_visualizations.R")
+source("SADI_WEE_visualizations.R")
 ```
 
 ---
